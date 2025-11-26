@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Default Theme Values (Light Mode) */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --border: #d9d9d9;
+}
+
+/* Tailwind variable mapping */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* System Dark Mode (fallback if user hasn’t toggled manually yet) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* MANUAL DARK MODE OVERRIDE — controlled by ThemeToggle.tsx */
+body[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #1e1e1e;
+  --border: #3a3a3a;
+}
+
+body[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --border: #d9d9d9;
+}
+
+/* GLOBAL body styling */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* UNIVERSAL Card Styling */
+.theme-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: 
+    background-color 0.25s ease, 
+    border-color 0.25s ease;
+}
+
+.text-theme {
+  color: var(--foreground);
+}
+.text-muted {
+  color: rgba(var(--foreground), 0.6);
+}
+
