@@ -65,3 +65,12 @@ body {
   color: rgba(var(--foreground), 0.6);
 }
 
+.theme-card {
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.theme-card:hover {
+  transform: translateY(-2px);
+  border-color: #4f9cff;
+}
+

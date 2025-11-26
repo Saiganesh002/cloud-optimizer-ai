@@ -1,7 +1,8 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
-import Link from "next/link";
+import Sidebar from "../components/Sidebar";
 import ThemeToggle from "../components/ThemeToggle";
+import ClientLayout from "./ClientLayout";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -13,34 +14,33 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.className}`}>
-        
-        <nav className="border-b p-4 shadow-sm flex justify-between items-center"
-             style={{ backgroundColor: "var(--card)", color: "var(--foreground)" }}>
-          
-          <h1 className="text-lg font-semibold text-theme">
-            ☁️ Cloud AI Optimizer
-          </h1>
+      <body className={`${inter.className} bg-background text-foreground`}>
 
-          <div className="flex items-center gap-6">
-            <Link 
-              href="/" 
-              className="text-theme hover:text-blue-500 transition"
-            >
-              Dashboard
-            </Link>
+        <ClientLayout>
+          <div className="flex h-screen overflow-hidden">
 
-            <span className="text-muted cursor-not-allowed">
-              Settings (soon)
-            </span>
+            {/* Sidebar */}
+            <Sidebar />
 
-            <ThemeToggle />
+            {/* Main Section */}
+            <div className="flex-1 flex flex-col">
+
+              {/* Top Bar */}
+              <header className="theme-card border-b p-4 flex justify-between items-center shadow-sm">
+                <h1 className="font-semibold text-theme text-lg sm:text-xl tracking-wide">
+                  ☁️ Cloud AI Optimizer
+                </h1>
+                <ThemeToggle />
+              </header>
+
+              {/* Page Content */}
+              <main className="px-8 py-6 overflow-y-auto max-w-5xl mx-auto w-full">
+                {children}
+              </main>
+
+            </div>
           </div>
-        </nav>
-
-        <main className="max-w-4xl mx-auto p-6 text-theme">
-          {children}
-        </main>
+        </ClientLayout>
 
       </body>
     </html>

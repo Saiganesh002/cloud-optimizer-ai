@@ -18,7 +18,7 @@ export default function Home() {
 
       const reportRes = await axios.get(`${API_URL}/report`);
       setSummary(reportRes?.data?.report ?? "⚠️ AI report unavailable.");
-    } catch (err) {
+    } catch {
       setSummary("❌ Backend reachable, but /report request failed.");
     } finally {
       setLoading(false);
@@ -29,70 +29,70 @@ export default function Home() {
     refreshData();
   }, []);
 
-  /* ---------------- LOADING SKELETON ---------------- */
+  // ------------------ SKELETON LOADER ------------------
   if (loading) {
     return (
-      <main className="max-w-3xl mx-auto p-6">
-        <div className="animate-pulse space-y-6">
-          <div className="h-8 bg-gray-300 rounded w-1/3"></div>
+      <main className="max-w-5xl mx-auto px-8 py-6">
+        <div className="animate-pulse space-y-8">
+          <div className="h-8 bg-gray-300 rounded w-40"></div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="h-24 bg-gray-300 rounded"></div>
-            <div className="h-24 bg-gray-300 rounded"></div>
-            <div className="h-24 bg-gray-300 rounded"></div>
+            {[...Array(3)].map((_, i) => (
+              <div key={i} className="h-24 bg-gray-300 rounded-xl"></div>
+            ))}
           </div>
 
-          <div className="h-40 bg-gray-300 rounded"></div>
+          <div className="h-48 bg-gray-300 rounded-xl"></div>
         </div>
       </main>
     );
   }
 
-  /* ---------------- UI RENDER ---------------- */
-  return (
-    <main className="max-w-3xl mx-auto p-6">
+  // ------------------ DASHBOARD UI ------------------
+  const stats = [
+    { label: "Estimated Savings", value: `$${data?.total_savings ?? 0}` },
+    { label: "EC2 Instances", value: data?.findings?.ec2?.length ?? 0 },
+    { label: "EBS Volumes", value: data?.findings?.ebs?.length ?? 0 },
+  ];
 
-      {/* -------- Header with Refresh -------- */}
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-theme">Dashboard</h1>
+  return (
+    <main className="max-w-5xl mx-auto px-8 py-6">
+
+      {/* Header */}
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-theme tracking-tight">
+          Dashboard
+        </h1>
 
         <button
           onClick={refreshData}
-          className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
+          className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition shadow-sm"
         >
           Refresh
         </button>
       </div>
 
-      {/* -------- Stats Cards -------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-
-        <div className="theme-card shadow">
-          <p className="text-sm text-muted">Estimated Savings</p>
-          <p className="text-2xl font-semibold text-theme">
-            ${data?.total_savings ?? 0}
-          </p>
-        </div>
-
-        <div className="theme-card shadow">
-          <p className="text-sm text-muted">EC2 Instances</p>
-          <p className="text-2xl font-semibold text-theme">
-            {data?.findings?.ec2?.length ?? 0}
-          </p>
-        </div>
-
-        <div className="theme-card shadow">
-          <p className="text-sm text-muted">EBS Volumes</p>
-          <p className="text-2xl font-semibold text-theme">
-            {data?.findings?.ebs?.length ?? 0}
-          </p>
-        </div>
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-7">
+        {stats.map((item, i) => (
+          <div
+            key={i}
+            className="theme-card rounded-xl shadow-sm p-6 border hover:shadow-md hover:-translate-y-[2px] transition-all"
+          >
+            <p className="text-xs uppercase tracking-wide text-muted">
+              {item.label}
+            </p>
+            <p className="text-3xl font-semibold mt-2 text-theme">
+              {item.value}
+            </p>
+          </div>
+        ))}
       </div>
 
-      {/* -------- AI Report -------- */}
-      <div className="theme-card shadow mt-8">
-        <h2 className="font-semibold text-lg mb-3 text-theme">🤖 AI Summary</h2>
-        <pre className="whitespace-pre-wrap text-sm text-theme">
+      {/* AI Summary Card */}
+      <div className="theme-card border rounded-xl shadow-sm p-6 mt-10">
+        <h2 className="font-semibold text-xl mb-4 text-theme">🤖 AI Summary</h2>
+        <pre className="whitespace-pre-wrap text-sm text-theme leading-relaxed">
           {summary || "No summary available."}
         </pre>
       </div>
